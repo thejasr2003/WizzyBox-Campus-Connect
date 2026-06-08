@@ -49,17 +49,17 @@ export const dashboardData = {
   ],
   secondaryStats: [
     {
-      value: "15,000+",
+      value: "3,000+",
       label: "Students Trained",
-      note: "Last 3 Years",
+      note: "Last 2 Years",
       className: "cyan",
     },
-    {
-      value: "2,400+",
-      label: "Placements Closed",
-      note: "Across All Cohorts",
-      className: "peach",
-    },
+    // {
+    //   value: "2,400+",
+    //   label: "Placements Closed",
+    //   note: "Across All Cohorts",
+    //   className: "peach",
+    // },
     {
       value: "4.8 / 5",
       label: "Student Rating",
@@ -189,7 +189,7 @@ export const frameworkRows = {
       number: "02",
       name: "SeasonLaunch",
       nameColor: "#2E7D32",
-      badge: "Commercial",
+      badge: "Freemium",
       badgeStyle: { background: "#E0F2F1", color: "#00695C" },
       target: "4th & 5th Sem Students",
       duration: "2 Mo Intern + 6 Mo Tasks",
@@ -218,8 +218,8 @@ export const frameworkRows = {
       nameColor: "#BF360C",
       badge: "Commercial",
       badgeStyle: { background: "#E0F2F1", color: "#00695C" },
-      target: "Any Stream · Any Year",
-      duration: "1 Week · 40 Hrs",
+      target: "Any Stream / Any Year",
+      duration: "1 Week · 5Days · 40 Hrs",
     },
     {
       number: "06",
@@ -237,7 +237,7 @@ export const frameworkRows = {
       badge: "Commercial",
       badgeStyle: { background: "#E0F2F1", color: "#00695C" },
       target: "Final Year Pre-Placement",
-      duration: "Half Day per Session",
+      duration: "Half Day/ per Session",
     },
     {
       number: "08",
@@ -260,31 +260,32 @@ export const roadmapSteps = {
       className: "s1",
       stage: "Stage 1 · Foundation",
       period: "1st – 3rd Sem",
-      engagement: "WorkshopLab + SkillSprint",
+      engagement: "WorkshopLab + SkillSprint  [Build foundation skills, discover domains]" ,
+      
     },
     {
       className: "s2",
       stage: "Stage 2 · Early Intern",
       period: "4th – 5th Sem",
-      engagement: "SeasonLaunch + 6-mo tasks",
+      engagement: "SeasonLaunch + 6-mo tasks [Early industry internship with 6-month retention assignments ]",
     },
     {
       className: "s3",
       stage: "Stage 3 · Deepen",
       period: "5th – 6th Sem",
-      engagement: "SkillSprint Domain-Specific",
+      engagement: "SkillSprint Domain-Specific [Deepen technical specialization before prefinal year ]",
     },
     {
       className: "s4",
       stage: "Stage 4 · Incubate",
       period: "7th Sem",
-      engagement: "WCAP or CareerLaunch",
+      engagement: "WCAP or CareerLaunch [Choose long-term incubation OR comprehensive career program ]",
     },
     {
       className: "s5",
       stage: "Stage 5 · Place",
       period: "8th Sem",
-      engagement: "PlacementEdge + Recap + Mock",
+      engagement: "PlacementEdge + Recap + Mock [Sharpen placement readiness with focused, time-boxed prep ]",
     },
   ],
 };
@@ -296,15 +297,15 @@ export const engagements = [
     number: "01",
     name: "WCAP",
     subTitle: "WizzyBox Career Accelerator Program",
-    tagline: "From the classroom to the codebase — a six-month transformation.",
+    tagline: "From the classroom to the codebase — a six-month transformation.(Interview Based Selection) ",
     idealFor: "7th & 8th Sem Pre-Final Year",
-    duration: "6 Months (7th + 8th Sem)",
+    duration: "6 Months (7th + 8th Sem combined)",
     description:
       "WCAP is WizzyBox's flagship career acceleration framework — a structured 6-month incubation internship that runs through the 7th and 8th semesters. Students are embedded into real WizzyBox and client projects across QA Automation, Python, Java, MERN, AI/ML, DevOps, UI/UX, and Digital Marketing. WCAP graduates enter placement season as practitioners with a verifiable portfolio, an industry referral letter, and the confidence of having already shipped production-grade work.",
     components: [
       "Live Project Allocation on real WizzyBox / client engagements",
       "Domain Tracks — QA, Python, Java, MERN, AI/ML, DevOps, UI/UX, DM",
-      "Industry Mentor Pairing — one senior WizzyBox engineer per student",
+      // "Industry Mentor Pairing — one senior WizzyBox engineer per student",
       "Monthly performance reviews with structured feedback",
       "Performance-Linked Stipend — optional, per MoU",
       "GitHub Portfolio — fully documented project deliverables",
@@ -314,7 +315,7 @@ export const engagements = [
     ],
     collegeBenefits: [
       "Fulfills university internship requirements with verified engagement",
-      "Live project showcase strengthens NAAC / NBA accreditation",
+      // "Live project showcase strengthens NAAC / NBA accreditation",
       "Differentiation lever for pre-final year admissions marketing",
       "Industry pipeline visible in placement statistics",
     ],
@@ -334,8 +335,8 @@ export const engagements = [
     name: "SeasonLaunch",
     subTitle: "Summer & Winter Internship Program",
     tagline: "Catch them early. Keep them engaged. Build talent that lasts.",
-    idealFor: "4th & 5th Semester Students",
-    duration: "2 Mo Internship + 6 Mo Structured Tasks",
+    idealFor: "4th & 5th Semester Students   All Streams ",
+    duration: "2 Mo Internship + 6 Mo Structured  Assignments ",
     description:
       "SeasonLaunch is a structured 2-month industry internship program designed exclusively for 4th and 5th semester students — a stage where most colleges have no formal industry exposure plan. Delivered during summer or winter breaks, the internship is followed by 6 months of structured assignments that keep students continuously engaged with their domain. Students don't lose what they learned, they extend it. By the time they reach pre-final year, SeasonLaunch alumni are already two cycles ahead of their peers.",
     components: [
@@ -343,7 +344,7 @@ export const engagements = [
       "2-Month Live Internship on real projects",
       "Domain Tracks — Python, Java, MERN, QA, AI/ML, DevOps, UI/UX, DM",
       "Industry Mentor — weekly check-ins during internship",
-      "6-Month Post-Internship Engagement — monthly assignments",
+      "6-Month Post-Internship Engagement — monthly assignments  and mini-projects ",
       "Domain Retention Program — students don't forget what they learned",
       "Quarterly Live Sessions — refresh, deepen, assess progress",
       "GitHub Portfolio built over the full 8-month cycle",
@@ -354,6 +355,7 @@ export const engagements = [
       "Industry engagement for 4th–5th sem students — a clear differentiator",
       "Students return in 6th–7th sem with verified industry experience",
       "Strong pipeline of industry-ready students for placement drives",
+      "Showcase project portfolio for NAAC and admissions ",
       "Early identification of high-potential students",
     ],
     studentBenefits: [
@@ -361,6 +363,7 @@ export const engagements = [
       "6 months of continuous engagement — not one-and-done",
       "Portfolio of mini-projects and live work to showcase",
       "Priority entry into WCAP / CareerLaunch in 7th sem",
+      "Career direction clarity by 5th semester ",
     ],
     typeLabel: "Commercial Engagement",
     badgeClass: "com",
@@ -375,28 +378,28 @@ export const engagements = [
     idealFor: "7th Semester Pre-Final Year",
     duration: "4 – 6 Months · TIP Structure",
     description:
-      "CareerLaunch is our most comprehensive engagement for 7th semester pre-final year students who want a structured end-to-end path to employment. Combines four sequential phases: intensive domain training, a 6-month live internship, structured placement preparation, and direct access to managed placement drives. Available with Pay-After-Placement.",
+      "Career Launch is our most comprehensive engagement for 7th semester pre-final year students who want a structured end-to-end path to employment. Combines four sequential phases: intensive domain training, a 6-month live internship, structured placement preparation, and direct access to managed placement drives. Available with two payment models, including Pay-After-Placement where the college or student pays only after an offer letter is received. ",
     components: [
       "Phase 1 — 6 to 8 week intensive domain training",
       "Phase 2 — 6-month live internship on real projects",
-      "Phase 3 — 4-week placement prep",
-      "Phase 4 — Managed placement drives",
+      "Phase 3 — 4-week placement prep: aptitude, technical, HR, communication ",
+      "Phase 4 — Managed placement drives via WizzyBox recruiter network ",
       "Domain Tracks — Python, Java, MERN, AI/ML, DevOps, Testing, UI/UX, DM",
       "Dual Payment Model — Upfront OR Pay-After-Placement",
       "Post-Program Support — 6 months of placement assistance",
-      "Re-mock and Re-drive option included",
+      "Re-mock and Re-drive option included for unplaced students ",
     ],
     collegeBenefits: [
       "Comprehensive lift in pre-final-year placement readiness",
-      "Zero upfront financial risk under Pay-After-Placement",
+      "Zero upfront financial risk under Pay-After-Placement  model ",
       "Single program covers training, internship, and placement",
-      "Strong narrative for admissions positioning",
+      "Strong narrative for admissions positioning  and brand positioning ",
     ],
     studentBenefits: [
       "End-to-end career readiness in a single program",
       "Six months of verifiable industry internship experience",
       "Multiple placement drive opportunities",
-      "Option to pay only after placement",
+      "Option to pay only after placement — risk-free for the student ",
     ],
     typeLabel: "Commercial Engagement",
     badgeClass: "com",
@@ -411,7 +414,7 @@ export const engagements = [
     idealFor: "8th Semester Final Year Students",
     duration: "2 – 3 Months · Final Semester",
     description:
-      "PlacementEdge is our high-intensity placement preparation program designed exclusively for 8th-semester final year students. Targeted interview readiness, mock drives, and direct access to recruiters — in a focused 2 to 3 month timeline. Available with Pay-After-Placement.",
+"Placement Edge is our high-intensity placement preparation program designed exclusively for 8thsemester final year students. Targeted interview readiness, mock drives, and direct access to recruiters — in a focused 2 to 3 month timeline that fits perfectly into the final-semester calendar. Available with two payment models, including our signature Pay-After-Placement framework.",
     components: [
       "Aptitude & Reasoning Mastery — campus pattern aligned",
       "Technical Interview Prep — DSA, OOP, DBMS, OS, Networking, System Design",
@@ -421,12 +424,13 @@ export const engagements = [
       "Soft Skills — GD, Presentation, Communication, Etiquette",
       "Placement Drives — on-campus and virtual via recruiter network",
       "Dual Payment Model — Upfront OR Pay-After-Placement",
+      "Post-Program Support — 6 months of placement assistance ",
     ],
     collegeBenefits: [
       "Sharp uplift in 8th-semester placement statistics",
-      "High ROI for final-year batch",
-      "Pay-After-Placement removes financial risk",
-      "Direct access to recruiter network",
+      "High ROI for final-year batch with measurable outcomes",
+      "Pay-After-Placement option removes financial risk entirely ",
+      "Direct access to WizzyBox’s 500+ recruiter network ",
     ],
     studentBenefits: [
       "Confidence to crack technical and HR interviews",
@@ -449,14 +453,14 @@ export const engagements = [
     description:
       "SkillSprint is a one-week, full-day intensive training engagement delivered on campus. Designed for colleges that need fast, measurable skill injection. Choose one of ten high-demand domain tracks. Multiple tracks can run in parallel. Pricing flexes intelligently with batch size.",
     components: [
-      "1-Week Full-Day Training — 40 hours of immersion",
+      "1-Week Full-Day Training — 40 hours of immersion content ",
       "10 Available Tracks — Python, Java, Testing, MERN, Cyber, AI/ML, DevOps, UI/UX, DM, Data Analytics",
       "Hands-On Delivery — every session includes live coding/tools",
       "Daily Q&A and recap with trainer",
       "Study Material & Resource Pack — digital handouts",
       "WizzyBox Industry Training Certificate for all participants",
       "Letter of Recommendation for top 3 performers per batch",
-      "Multi-Track Parallel Delivery — different departments, same week",
+      "Multi-Track Parallel Delivery — different departments, different tracks,  same week",
     ],
     collegeBenefits: [
       "High-impact engagement in a single academic week",
@@ -480,7 +484,7 @@ export const engagements = [
     logistics: {
       label: "College Logistics",
       value:
-        "Travel and food allowance for WizzyBox trainers to be arranged by the college.",
+        " Travel and food allowance for WizzyBox trainers to be arranged by the college for the full duration of the engagement. ",
     },
   },
   {
@@ -490,7 +494,7 @@ export const engagements = [
     name: "SkillRecap",
     subTitle: "Refresher Bootcamp",
     tagline: "The right reminder, at the right moment.",
-    idealFor: "Final Year Pre-Placement",
+    idealFor: " Final Year Pre-Placement  ·  Industry-Bound Cohorts ",
     duration: "2 Days · 8 Hrs/Day · 16 Hours Total",
     description:
       "SkillRecap is a high-density 2-day refresher engagement designed for final-year students who already have foundational knowledge but need a sharp, focused recap before placement drives. 16 hours across two days — hitting the highest-value concepts, interview questions, and live tool demonstrations.",
@@ -499,7 +503,7 @@ export const engagements = [
       "Track Options — Python, Java, Testing, MERN, AI/ML, DevOps, DM recaps",
       "Interview Question Bank — most-asked questions reviewed live",
       "Quick Concept Refresh — high-value, high-frequency topics",
-      "Live Tool Demos",
+      "Live Tool Demos — walkthroughs of industry tools and frameworks ",
       "Practice Problems — timed exercises with solutions",
       "SkillRecap Completion Certificate",
       "Confidence-Building Q&A with industry trainer",
@@ -514,14 +518,14 @@ export const engagements = [
       "Sharpened recall of high-frequency concepts",
       "Interview-ready in 48 hours",
       "Renewed confidence before drives",
-      "Direct exposure to industry trainers",
+      "Direct exposure to industry trainers right before placement ",
     ],
     typeLabel: "Commercial Engagement",
     badgeClass: "com",
     logistics: {
       label: "College Logistics",
       value:
-        "Travel and food allowance for WizzyBox trainers to be arranged by the college for both days.",
+        "Travel and food allowance for WizzyBox trainers to be arranged by the college for both days of the engagement. .",
     },
   },
   {
@@ -555,7 +559,7 @@ export const engagements = [
       "Real interview experience before actual drives",
       "Personalized written feedback from industry panelists",
       "One free re-mock to act on the feedback",
-      "Direct referral into recruiter network",
+      "Direct referral path into WizzyBox recruiter network ",
     ],
     typeLabel: "Commercial Engagement",
     badgeClass: "com",
@@ -567,7 +571,7 @@ export const engagements = [
     logistics: {
       label: "College Logistics",
       value:
-        "Travel and food allowance for WizzyBox interview panelists to be arranged by the college.",
+        " Travel and food allowance for WizzyBox interview panellists to be arranged by the college on the day of the engagement. ",
     },
   },
   {
@@ -616,27 +620,27 @@ export const engagements = [
 export const papData = {
   eyebrow: "Flexible Outcome-Linked Payment",
   eyebrowColor: "var(--pay)",
-  title: "Pay-After-Placement Bands",
+  title: "Pay-After-Placement  ·  Outcome-Linked Payment ",
   subtitle:
-    "Available for CareerLaunch (03) and PlacementEdge (04). Zero fee upfront. WizzyBox is paid only after the student receives an offer letter. The fee is determined by gross fixed CTC OR 1 month of salary — whichever is higher. Colleges may sponsor students. No fee if no placement within 12 months.",
+"The Pay-After-Placement model is available for Career Launch (Engagement 03) and Placement Edge (Engagement 04). Under this model, WizzyBox does not charge any fee upfront. The fee is invoiced only after a student receives an offer letter, and is determined by the gross fixed CTC of that offer. Colleges may sponsor the fee on behalf of students. If a student remains unplaced 12 months after program completion, no fee is owed. ",
   formulaTitle: "📐 Fee Calculation Formula",
   formulaSegments: [
     { text: "Pay-After-Placement Fee = HIGHER of" },
+    // { text: " (a)", bold: true, style: { color: "var(--pay)" } },
+    // { text: " 15% of Annual CTC " },
+    // { text: "OR", bold: true },
     { text: " (a)", bold: true, style: { color: "var(--pay)" } },
-    { text: " 15% of Annual CTC " },
-    { text: "OR", bold: true },
-    { text: " (b)", bold: true, style: { color: "var(--pay)" } },
     { text: " 1 Month of Salary " },
     { text: "OR", bold: true },
-    { text: " (c)", bold: true, style: { color: "var(--pay)" } },
+    { text: " (b)", bold: true, style: { color: "var(--pay)" } },
     { text: " Band Fee shown below — whichever is the highest amount." },
   ],
   bands: [
-    { range: "3.0 – 4.5 LPA", fee: "₹15,000", alt: "15% of CTC", note: "whichever is highest" },
-    { range: "4.5 – 6.0 LPA", fee: "₹22,000", alt: "15% of CTC", note: "whichever is highest" },
-    { range: "6.0 – 9.0 LPA", fee: "₹32,000", alt: "15% of CTC", note: "whichever is highest" },
-    { range: "9.0 – 12.0 LPA", fee: "₹45,000", alt: "15% of CTC", note: "whichever is highest" },
-    { range: "12.0 LPA & Above", fee: "₹60,000", alt: "15% of CTC", note: "whichever is highest" },
+    { range: "3.0 – 4.5 LPA", fee: "₹19,000", alt: "1 Month Salary ", note: "whichever is highest" },
+    { range: "4.5 – 6.0 LPA", fee: "₹30,000", alt: "1 Month Salary ", note: "whichever is highest" },
+    { range: "6.0 – 9.0 LPA", fee: "₹45,000", alt: "1 Month Salary ", note: "whichever is highest" },
+    { range: "9.0 – 12.0 LPA", fee: "₹65,000", alt: "1 Month Salary ", note: "whichever is highest" },
+    { range: "12.0 LPA & Above", fee: "₹80,000", alt: "1 Month Salary ", note: "whichever is highest" },
   ],
   stipendNote: [
     { text: "" },
@@ -1154,6 +1158,122 @@ export const kaData = {
   note:
     "Partner college names are kept confidential and shared only after MoU execution. Reference visits and direct conversations with our existing Karnataka partner colleges can be arranged on request.",
   noteColor: "var(--wizzy)",
+};
+
+export const termsData = {
+  eyebrow: "Commercial Terms",
+  heading: "Payment Terms",
+  headingAccent: "& College Responsibilities",
+  intro:
+    "These are the key commercial terms and college responsibilities for the 2026–27 partnership framework.",
+  rows: [
+    {
+      term: "Commercial Engagements",
+      details:
+        "Final pricing to be agreed during MoU stage. WCAP and Workshop Lab are Non-Commercial and Season Launch is freemium.",
+    },
+    {
+      term: "Upfront Programs",
+      details:
+        "50% before program commencement, 50% within 30 days of program completion.",
+    },
+    {
+      term: "Pay-After-Placement",
+      details:
+        "Available for Career Launch and PlacementEdge. 100% due within 30 days of offer letter.",
+    },
+    {
+      term: "Stipend Fees",
+      details:
+        "10% of gross stipend retained during internship phase (Career Launch and WCAP).",
+    },
+    {
+      term: "Skill Sprint / SkillRecap",
+      details:
+        "100% advance required 5 working days before training commencement.",
+    },
+    {
+      term: "Mock Master",
+      details:
+        "₹ 39 per student per session. 100% advance required 5 working days before the session.",
+    },
+    {
+      term: "Workshop Lab",
+      details:
+        "Non-Commercial engagement. Travel and food allowance arranged by college.",
+    },
+    {
+      term: "Travel & Food Allowance",
+      details:
+        "For Workshop Lab, Skill Sprint, SkillRecap, and Mock Master — to be arranged by the college.",
+    },
+    {
+      term: "Cancellation",
+      details:
+        "15+ days: Full refund | 7–14 days: 50% refund | Under 7 days: No refund.",
+    },
+    {
+      term: "GST",
+      details:
+        "GST @ 18% applicable on all commercial programs. Invoice in college / institution name.",
+    },
+    {
+      term: "MoU Protection",
+      details:
+        "Agreed rates locked for the MoU period. Revision only at renewal.",
+    },
+  ],
+  responsibilitiesIntro: "College Responsibilities",
+  responsibilities: [
+    "Classroom / lab with projector, stable internet, whiteboard, power backup",
+    "Designated TPO / faculty coordinator for program liaison",
+    "Minimum batch size guarantee before program confirmation",
+    "Share program details through notice boards, email, and student groups",
+    "Signed MoU between WizzyBox Private Limited and the institution",
+    "Minimum 75% student attendance required for certification eligibility",
+    "Travel & Food Allowance for trainers / panelists arranged for Workshop Lab, Skill Sprint, SkillRecap, Mock Master",
+  ],
+  pathForward: {
+    title: "The Path Forward",
+    quote:
+      "The best 2026–27 batches will be built deliberately, not accidentally.",
+    text:
+      "We recommend partner colleges begin the 2026–27 academic year with Workshop Lab (early semesters) or Skill Sprint (any year), and progressively layer in Season Launch in summer/winter, then WCAP or Career Launch as students approach pre-final and final years. Placement Edge, SkillRecap, and Mock Master then sharpen the 8th semester batch right before placement season.",
+    steps: [
+      {
+        action: "Share this proposal with TPO, Principal, and HoD",
+        owner: "College Administration",
+        timeline: "Immediate",
+      },
+      {
+        action: "Schedule a discovery call with WizzyBox team",
+        owner: "WizzyBox + College",
+        timeline: "Within 1 week",
+      },
+      {
+        action: "Finalize engagement selection, batch size, and payment model",
+        owner: "Joint Discussion",
+        timeline: "Week 2",
+      },
+      {
+        action: "Execute MoU between College and WizzyBox",
+        owner: "Both Parties",
+        timeline: "Week 3",
+      },
+      {
+        action: "Advance payment (if upfront) and batch calendar confirmation",
+        owner: "College + WizzyBox",
+        timeline: "Week 3–4",
+      },
+      {
+        action: "NammaQA conducts orientation and program kick-off",
+        owner: "NammaQA",
+        timeline: "Week 4–5",
+      },
+    ],
+    footerNote:
+      "WizzyBox Private Limited · NammaQA · Training Unit · Campus Partnership Framework · 2026–27",
+  },
 };
 
 export const ctaData = {

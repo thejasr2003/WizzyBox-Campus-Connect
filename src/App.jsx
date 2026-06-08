@@ -1,4 +1,5 @@
 ﻿import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   heroData,
   dashboardData,
@@ -16,6 +17,7 @@ import {
   kaData,
   ctaData,
   footerData,
+  termsData,
 } from "./data";
 
 const renderTextSegments = (segments) =>
@@ -29,60 +31,130 @@ const renderTextSegments = (segments) =>
     )
   );
 
+const sectionStagger = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.12,
+      delayChildren: 0.16,
+    },
+  },
+};
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 28, scale: 0.987 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.74, ease: [0.24, 0.8, 0.32, 1] },
+  },
+};
+
+const softReveal = {
+  hidden: { opacity: 0, y: 18 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.82, ease: "easeOut" },
+  },
+};
+
 export default function App() {
+  const shouldReduceMotion = useReducedMotion();
+  const revealProps = shouldReduceMotion
+    ? {}
+    : { initial: "hidden", whileInView: "visible", viewport: { once: true, amount: 0.18 } };
+
+  const cardHover = shouldReduceMotion
+    ? {}
+    : {
+        whileHover: { y: -5, scale: 1.008, transition: { duration: 0.24, ease: "easeOut" } },
+        whileTap: { scale: 0.995 },
+      };
+
   return (
     <>
-      <div className="hero">
-        <div className="hero-content">
-          <span className="hero-eyebrow">{heroData.eyebrow}</span>
-          <h1>
+      <motion.section
+        className="hero"
+        variants={softReveal}
+        initial="hidden"
+        animate="visible"
+        transition={{ duration: 0.86, ease: [0.24, 0.8, 0.32, 1] }}
+      >
+        <motion.div className="hero-content" variants={sectionStagger}>
+          <motion.span className="hero-eyebrow" variants={fadeUp}>
+            {heroData.eyebrow}
+          </motion.span>
+          <motion.h1 variants={fadeUp}>
             {heroData.title[0]}
             <br />
             <span className="accent">{heroData.title[1]}</span>
             {heroData.title[2]}
-          </h1>
-          <p className="hero-sub">{heroData.subtitle}</p>
+          </motion.h1>
+          <motion.p className="hero-sub" variants={fadeUp}>
+            {heroData.subtitle}
+          </motion.p>
 
-          <div className="hero-brands">
+          <motion.div className="hero-brands" variants={sectionStagger}>
             {heroData.brands.map((brand) => (
-              <div key={brand.name} className={`brand-pill ${brand.className}`}>
+              <motion.div
+                key={brand.name}
+                className={`brand-pill ${brand.className}`}
+                variants={fadeUp}
+                {...cardHover}
+              >
                 <span className="dot" />
                 {brand.name}
-              </div>
+              </motion.div>
             ))}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
-        <div className="hero-batch">{heroData.batch}</div>
-      </div>
+        <motion.div className="hero-batch" variants={fadeUp}>
+          {heroData.batch}
+        </motion.div>
+      </motion.section>
 
       <div className="page">
-        <section className="dashboard">
-          <h2 className="dashboard-title">
+        <motion.section className="dashboard" variants={sectionStagger} {...revealProps}>
+          <motion.h2 className="dashboard-title" variants={fadeUp}>
             {dashboardData.heading}
             <span className="accent">{dashboardData.headingAccent}</span>
-          </h2>
-          <p className="dashboard-sub">{dashboardData.subtitle}</p>
+          </motion.h2>
+          <motion.p className="dashboard-sub" variants={fadeUp}>
+            {dashboardData.subtitle}
+          </motion.p>
 
-          <div className="dashboard-grid">
+          <motion.div className="dashboard-grid" variants={sectionStagger}>
             {dashboardData.stats.map((stat) => (
-              <div key={stat.label} className={`stat-card ${stat.className}`}>
+              <motion.div
+                key={stat.label}
+                className={`stat-card ${stat.className}`}
+                variants={fadeUp}
+                {...cardHover}
+              >
                 <div className="stat-num">{stat.value}</div>
                 <div className="stat-lbl">{stat.label}</div>
                 <div className="stat-sub">{stat.note}</div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
 
-          <div className="dashboard-grid">
+          <motion.div className="dashboard-grid" variants={sectionStagger}>
             {dashboardData.secondaryStats.map((stat) => (
-              <div key={stat.label} className={`stat-card ${stat.className}`}>
+              <motion.div
+                key={stat.label}
+                className={`stat-card ${stat.className}`}
+                variants={fadeUp}
+                {...cardHover}
+              >
                 <div className="stat-num">{stat.value}</div>
                 <div className="stat-lbl">{stat.label}</div>
                 <div className="stat-sub">{stat.note}</div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
 
           <div className="placement-table-wrapper">
             <div className="placement-table-title">{dashboardData.tableHeading}</div>
@@ -108,41 +180,58 @@ export default function App() {
               </tbody>
             </table>
           </div>
-        </section>
+        </motion.section>
 
-        <section className="philosophy">
-          <div className="philosophy-text">{philosophyData.quote}</div>
-          <div className="philosophy-attribution">{philosophyData.attribution}</div>
-        </section>
+        <motion.section className="philosophy" variants={sectionStagger} {...revealProps}>
+          <motion.div className="philosophy-text" variants={fadeUp}>
+            {philosophyData.quote}
+          </motion.div>
+          <motion.div className="philosophy-attribution" variants={fadeUp}>
+            {philosophyData.attribution}
+          </motion.div>
+        </motion.section>
 
-        <section className="why-section">
-          <p className="section-eyebrow">{whyReasons.eyebrow}</p>
-          <h2 className="section-title">
+        <motion.section className="why-section" variants={sectionStagger} {...revealProps}>
+          <motion.p className="section-eyebrow" variants={fadeUp}>
+            {whyReasons.eyebrow}
+          </motion.p>
+          <motion.h2 className="section-title" variants={fadeUp}>
             {whyReasons.heading}
             <span className="accent">{whyReasons.headingAccent}</span>
-          </h2>
-          <p className="section-intro">{whyReasons.intro}</p>
+          </motion.h2>
+          <motion.p className="section-intro" variants={fadeUp}>
+            {whyReasons.intro}
+          </motion.p>
 
-          <div className="why-grid">
+          <motion.div className="why-grid" variants={sectionStagger}>
             {whyReasons.items.map((item) => (
-              <div key={item.title} className={`why-card ${item.className}`}>
+              <motion.div
+                key={item.title}
+                className={`why-card ${item.className}`}
+                variants={fadeUp}
+                {...cardHover}
+              >
                 <span className="why-icon">{item.icon}</span>
                 <h3 className="why-title">{item.title}</h3>
                 <p className="why-body">{item.description}</p>
-              </div>
+              </motion.div>
             ))}
-          </div>
-        </section>
+          </motion.div>
+        </motion.section>
 
-        <section className="framework slide-section">
-          <p className="section-eyebrow">{frameworkRows.eyebrow}</p>
-          <h2 className="section-title">
+        <motion.section className="framework slide-section" variants={sectionStagger} {...revealProps}>
+          <motion.p className="section-eyebrow" variants={fadeUp}>
+            {frameworkRows.eyebrow}
+          </motion.p>
+          <motion.h2 className="section-title" variants={fadeUp}>
             {frameworkRows.heading}
             <span className="accent">{frameworkRows.headingAccent}</span>
-          </h2>
-          <p className="section-intro">{frameworkRows.intro}</p>
+          </motion.h2>
+          <motion.p className="section-intro" variants={fadeUp}>
+            {frameworkRows.intro}
+          </motion.p>
 
-          <table className="overview-table">
+          <motion.table className="overview-table" variants={sectionStagger}>
             <thead>
               <tr>
                 {frameworkRows.tableHeaders.map((header) => (
@@ -150,9 +239,9 @@ export default function App() {
                 ))}
               </tr>
             </thead>
-            <tbody>
+            <motion.tbody>
               {frameworkRows.rows.map((row) => (
-                <tr key={row.number}>
+                <motion.tr key={row.number} variants={fadeUp}>
                   <td>
                     <span className="eng-num">{row.number}</span>
                   </td>
@@ -166,25 +255,34 @@ export default function App() {
                   </td>
                   <td>{row.target}</td>
                   <td>{row.duration}</td>
-                </tr>
+                </motion.tr>
               ))}
-            </tbody>
-          </table>
-        </section>
+            </motion.tbody>
+          </motion.table>
+        </motion.section>
 
-        <section className="roadmap-section">
-          <h3 className="roadmap-title">{roadmapSteps.heading}</h3>
-          <p className="roadmap-sub">{roadmapSteps.subtitle}</p>
-          <div className="roadmap-grid">
+        <motion.section className="roadmap-section" variants={sectionStagger} {...revealProps}>
+          <motion.h3 className="roadmap-title" variants={fadeUp}>
+            {roadmapSteps.heading}
+          </motion.h3>
+          <motion.p className="roadmap-sub" variants={fadeUp}>
+            {roadmapSteps.subtitle}
+          </motion.p>
+          <motion.div className="roadmap-grid" variants={sectionStagger}>
             {roadmapSteps.steps.map((step) => (
-              <div key={step.stage} className={`roadmap-step ${step.className}`}>
+              <motion.div
+                key={step.stage}
+                className={`roadmap-step ${step.className}`}
+                variants={fadeUp}
+                {...cardHover}
+              >
                 <div className="roadmap-stage">{step.stage}</div>
                 <div className="roadmap-yr">{step.period}</div>
                 <div className="roadmap-eng">{step.engagement}</div>
-              </div>
+              </motion.div>
             ))}
-          </div>
-        </section>
+          </motion.div>
+        </motion.section>
 
         <div className="ornate-divider">
           <div className="line" />
@@ -193,18 +291,26 @@ export default function App() {
         </div>
 
         {engagements.map((engagement) => (
-          <section key={engagement.code} className={`eng-block slide-section ${engagement.className}`}>
-            <div className={`eng-header ${engagement.className}`}>
-              <div className="eng-meta">
+          <motion.section
+            key={engagement.code}
+            className={`eng-block slide-section ${engagement.className}`}
+            variants={fadeUp}
+            {...cardHover}
+            {...revealProps}
+          >
+            <motion.div className={`eng-header ${engagement.className}`} variants={sectionStagger}>
+              <motion.div className="eng-meta" variants={fadeUp}>
                 <span className="eng-code">{engagement.code}</span>
                 <span className="eng-num-big">{engagement.number}</span>
-              </div>
-              <h3 className="eng-name">
+              </motion.div>
+              <motion.h3 className="eng-name" variants={fadeUp}>
                 {engagement.name} <span className="em">— {engagement.subTitle}</span>
-              </h3>
-              <p className="eng-tagline">{engagement.tagline}</p>
-            </div>
-            <div className="eng-meta-strip">
+              </motion.h3>
+              <motion.p className="eng-tagline" variants={fadeUp}>
+                {engagement.tagline}
+              </motion.p>
+            </motion.div>
+            <motion.div className="eng-meta-strip" variants={fadeUp}>
               <div className="meta-item">
                 <span className="lbl">Ideal For</span>
                 <span className="val">{engagement.idealFor}</span>
@@ -213,8 +319,8 @@ export default function App() {
                 <span className="lbl">Duration</span>
                 <span className="val">{engagement.duration}</span>
               </div>
-            </div>
-            <div className="eng-body">
+            </motion.div>
+            <motion.div className="eng-body" variants={fadeUp}>
               <p className="eng-description">{engagement.description}</p>
               <div className="eng-components">
                 <div className="eng-components-title">Program Components</div>
@@ -242,23 +348,25 @@ export default function App() {
                   </ul>
                 </div>
               </div>
-            </div>
-            <div className={`eng-type-badge ${engagement.badgeClass}`}>{engagement.typeLabel}</div>
+            </motion.div>
+            <motion.div className={`eng-type-badge ${engagement.badgeClass}`} variants={fadeUp}>
+              {engagement.typeLabel}
+            </motion.div>
             {engagement.pricing && (
-              <div className="eng-pricing">
+              <motion.div className="eng-pricing" variants={fadeUp}>
                 <span className="eng-pricing-label">{engagement.pricing.label}</span>
                 <span className="eng-pricing-value">{engagement.pricing.value}</span>
-              </div>
+              </motion.div>
             )}
             {engagement.logistics && (
-              <div className="eng-logistics">
+              <motion.div className="eng-logistics" variants={fadeUp}>
                 <div>
                   <span className="lgx-label">{engagement.logistics.label}</span>
                   <span className="lgx-value">{engagement.logistics.value}</span>
                 </div>
-              </div>
+              </motion.div>
             )}
-          </section>
+          </motion.section>
         ))}
 
         <div className="ornate-divider">
@@ -267,50 +375,62 @@ export default function App() {
           <div className="line" />
         </div>
 
-        <section className="pap-section">
-          <p className="section-eyebrow" style={{ color: papData.eyebrowColor }}>
+        <motion.section className="pap-section" variants={sectionStagger} {...revealProps}>
+          <motion.p className="section-eyebrow" style={{ color: papData.eyebrowColor }} variants={fadeUp}>
             {papData.eyebrow}
-          </p>
-          <h2 className="pap-title">{papData.title}</h2>
-          <p className="pap-sub">{papData.subtitle}</p>
+          </motion.p>
+          <motion.h2 className="pap-title" variants={fadeUp}>
+            {papData.title}
+          </motion.h2>
+          <motion.p className="pap-sub" variants={fadeUp}>
+            {papData.subtitle}
+          </motion.p>
 
-          <div className="pap-formula">
+          <motion.div className="pap-formula" variants={fadeUp}>
             <div className="pap-formula-title">{papData.formulaTitle}</div>
             <div className="pap-formula-text">
               {renderTextSegments(papData.formulaSegments)}
             </div>
-          </div>
+          </motion.div>
 
-          <div className="pap-bands">
+          <motion.div className="pap-bands" variants={sectionStagger}>
             {papData.bands.map((band) => (
-              <div key={band.range} className="pap-band">
+              <motion.div key={band.range} className="pap-band" variants={fadeUp} {...cardHover}>
                 <div className="ctc">{band.range}</div>
                 <div className="fee">{band.fee}</div>
                 <div className="fee-divider">— or —</div>
                 <div className="fee-alt">{band.alt}</div>
+                {/* <div className="fee-divider">— or —</div>
+                <div className="fee-alt">{band.alt}</div> */}
                 <div className="fee-divider">— or —</div>
-                <div className="fee-alt">{band.alt}</div>
                 <div className="fee-sub">{band.note}</div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
 
-          <div className="pap-stipend-note">
+          <motion.div className="pap-stipend-note" variants={fadeUp}>
             <p>{renderTextSegments(papData.stipendNote)}</p>
-          </div>
-        </section>
+          </motion.div>
+        </motion.section>
 
-        <section className="testimonials-section">
-          <p className="section-eyebrow">{testimonials.eyebrow}</p>
-          <h2 className="section-title">
+        <motion.section className="testimonials-section" variants={sectionStagger} {...revealProps}>
+          <motion.p className="section-eyebrow" variants={fadeUp}> {testimonials.eyebrow}</motion.p>
+          <motion.h2 className="section-title" variants={fadeUp}>
             {testimonials.heading}
             <span className="accent">{testimonials.headingAccent}</span>
-          </h2>
-          <p className="section-intro">{testimonials.intro}</p>
+          </motion.h2>
+          <motion.p className="section-intro" variants={fadeUp}>
+            {testimonials.intro}
+          </motion.p>
 
-          <div className="test-grid">
+          <motion.div className="test-grid" variants={sectionStagger}>
             {testimonials.items.map((item) => (
-              <div key={item.name} className={`test-card ${item.className}`}>
+              <motion.div
+                key={item.name}
+                className={`test-card ${item.className}`}
+                variants={fadeUp}
+                {...cardHover}
+              >
                 <p className="test-quote">{item.quote}</p>
                 <div className="test-author">
                   <div className="test-avatar">{item.avatar}</div>
@@ -323,31 +443,40 @@ export default function App() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
-        </section>
+          </motion.div>
+        </motion.section>
 
-        <section className="quality-section">
-          <p className="section-eyebrow">{qualityCards.eyebrow}</p>
-          <h2 className="section-title">
+        <motion.section className="quality-section" variants={sectionStagger} {...revealProps}>
+          <motion.p className="section-eyebrow" variants={fadeUp}>
+            {qualityCards.eyebrow}
+          </motion.p>
+          <motion.h2 className="section-title" variants={fadeUp}>
             {qualityCards.heading}
             <span className="accent">{qualityCards.headingAccent}</span>
-          </h2>
-          <p className="section-intro">{qualityCards.intro}</p>
+          </motion.h2>
+          <motion.p className="section-intro" variants={fadeUp}>
+            {qualityCards.intro}
+          </motion.p>
 
-          <div className="quality-grid">
+          <motion.div className="quality-grid" variants={sectionStagger}>
             {qualityCards.items.map((item) => (
-              <div key={item.title} className={`quality-card ${item.className}`}>
+              <motion.div
+                key={item.title}
+                className={`quality-card ${item.className}`}
+                variants={fadeUp}
+                {...cardHover}
+              >
                 <h3 className="q-title">
                   <span className="q-icon">{item.icon}</span>
                   {item.title}
                 </h3>
                 <p className="q-body">{renderTextSegments(item.body)}</p>
-              </div>
+              </motion.div>
             ))}
-          </div>
-        </section>
+          </motion.div>
+        </motion.section>
 
         <div className="ornate-divider">
           <div className="line" />
@@ -355,94 +484,170 @@ export default function App() {
           <div className="line" />
         </div>
 
-        <section>
-          <p className="section-eyebrow">{partnerTiers.eyebrow}</p>
-          <h2 className="section-title">
+        <motion.section variants={sectionStagger} {...revealProps}>
+          <motion.p className="section-eyebrow" variants={fadeUp}>
+            {partnerTiers.eyebrow}
+          </motion.p>
+          <motion.h2 className="section-title" variants={fadeUp}>
             {partnerTiers.heading}
             <span className="accent">{partnerTiers.headingAccent}</span>
-          </h2>
-          <p className="section-intro">{partnerTiers.intro}</p>
+          </motion.h2>
+          <motion.p className="section-intro" variants={fadeUp}>
+            {partnerTiers.intro}
+          </motion.p>
 
           {partnerTiers.tiers.map((tier) => (
-            <div key={tier.title} className="partner-tier">
-              <div className={`partner-head ${tier.className}`}>
+            <motion.div key={tier.title} className="partner-tier" variants={fadeUp} {...cardHover}>
+              <motion.div className={`partner-head ${tier.className}`} variants={fadeUp}>
                 <span>{tier.title}</span>
                 <span className="count">{tier.count}</span>
-              </div>
-              <div className="partner-list">
+              </motion.div>
+              <motion.div className="partner-list" variants={sectionStagger}>
                 {tier.partners.map((partner) => (
-                  <span key={partner} className="partner-chip">{partner}</span>
+                  <motion.span key={partner} className="partner-chip" variants={fadeUp} {...cardHover}>
+                    {partner}
+                  </motion.span>
                 ))}
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           ))}
-        </section>
+        </motion.section>
 
-        <section>
-          <p className="section-eyebrow">{collegeNetworkRows.eyebrow}</p>
-          <h2 className="section-title">
+        <motion.section variants={sectionStagger} {...revealProps}>
+          <motion.p className="section-eyebrow" variants={fadeUp}>
+            {collegeNetworkRows.eyebrow}
+          </motion.p>
+          <motion.h2 className="section-title" variants={fadeUp}>
             {collegeNetworkRows.heading}
             <span className="accent">{collegeNetworkRows.headingAccent}</span>
-          </h2>
-          <p className="section-intro">{collegeNetworkRows.intro}</p>
+          </motion.h2>
+          <motion.p className="section-intro" variants={fadeUp}>
+            {collegeNetworkRows.intro}
+          </motion.p>
 
-          <div className="college-network">
-            <div className="cn-list">
+          <motion.div className="college-network" variants={fadeUp}>
+            <motion.div className="cn-list" variants={sectionStagger}>
               {collegeNetworkRows.rows.map((row) => (
-                <div
+                <motion.div
                   key={row.state}
                   className="cn-row"
                   style={{ borderColor: row.borderColor }}
+                  variants={fadeUp}
+                  {...cardHover}
                 >
                   <div className="cn-state-name">{row.state}</div>
                   <div className="cn-cities-text">{row.cities}</div>
-                </div>
+                </motion.div>
               ))}
-            </div>
-          </div>
-        </section>
+            </motion.div>
+          </motion.div>
+        </motion.section>
 
-        <section className="ka-section">
-          <div className="ka-header">
-            <h3 className="ka-title">
+        <motion.section className="ka-section" variants={sectionStagger} {...revealProps}>
+          <motion.div className="ka-header" variants={fadeUp}>
+            <motion.h3 className="ka-title" variants={fadeUp}>
               {kaData.title}
               <span className="accent">{kaData.accent}</span>
-            </h3>
-            <span className="ka-stat">{kaData.stat}</span>
-          </div>
-          <div className="ka-grid">
+            </motion.h3>
+            <motion.span className="ka-stat" variants={fadeUp}>
+              {kaData.stat}
+            </motion.span>
+          </motion.div>
+          <motion.div className="ka-grid" variants={sectionStagger}>
             {kaData.cities.map((city) => (
-              <div key={city.name} className="ka-city">
+              <motion.div key={city.name} className="ka-city" variants={fadeUp} {...cardHover}>
                 <div className="ka-c-count">{city.count}</div>
                 <div className="ka-c-name">{city.name}</div>
                 <div className="ka-c-desc">{city.description}</div>
-              </div>
+              </motion.div>
             ))}
-          </div>
-          <p className="cn-note" style={{ color: kaData.noteColor }}>
+          </motion.div>
+          <motion.p className="cn-note" style={{ color: kaData.noteColor }} variants={fadeUp}>
             {kaData.note}
-          </p>
-        </section>
+          </motion.p>
+        </motion.section>
 
-        <section className="cta-block">
-          <div>
-            <h2>
+        <motion.section className="terms-section" variants={sectionStagger} {...revealProps}>
+          <motion.p className="section-eyebrow" variants={fadeUp}>{termsData.eyebrow}</motion.p>
+          <motion.h2 className="section-title" variants={fadeUp}>
+            {termsData.heading}
+            <span className="accent">{termsData.headingAccent}</span>
+          </motion.h2>
+          <motion.p className="section-intro" variants={fadeUp}>{termsData.intro}</motion.p>
+
+          <div className="terms-grid">
+            <motion.div className="terms-card" variants={fadeUp}>
+              <div className="terms-card-title">Payment Terms</div>
+              <motion.table className="overview-table" variants={fadeUp}>
+                <thead>
+                  <tr>
+                    <th>Term</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {termsData.rows.map((row) => (
+                    <tr key={row.term}>
+                      <td>{row.term}</td>
+                      <td>{row.details}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </motion.table>
+            </motion.div>
+
+            <motion.div className="terms-card" variants={fadeUp}>
+              <div className="terms-card-title">{termsData.responsibilitiesIntro}</div>
+              <ul>
+                {termsData.responsibilities.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <div className="terms-card-title" style={{ marginTop: 32 }}>{termsData.pathForward.title}</div>
+              <p className="terms-quote">{termsData.pathForward.quote}</p>
+              <p className="terms-copy">{termsData.pathForward.text}</p>
+              <table className="overview-table" style={{ marginTop: 20 }}>
+                <thead>
+                  <tr>
+                    <th>Action</th>
+                    <th>Owner</th>
+                    <th>Timeline</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {termsData.pathForward.steps.map((step, index) => (
+                    <tr key={`${step.action}-${index}`}>
+                      <td>{step.action}</td>
+                      <td>{step.owner}</td>
+                      <td>{step.timeline}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <div className="terms-footer-note">{termsData.pathForward.footerNote}</div>
+            </motion.div>
+          </div>
+        </motion.section>
+
+        <motion.section className="cta-block" variants={sectionStagger} {...revealProps}>
+          <motion.div variants={fadeUp}>
+            <motion.h2 variants={fadeUp}>
               {ctaData.headingTop}
               <span className="accent">{ctaData.headingAccent}</span>
-            </h2>
-            <p>{ctaData.text}</p>
-            <div className="cta-pills">
+            </motion.h2>
+            <motion.p variants={fadeUp}>{ctaData.text}</motion.p>
+            <motion.div className="cta-pills" variants={sectionStagger}>
               {ctaData.pills.map((pill) => (
-                <span key={pill} className="cta-pill">
+                <motion.span key={pill} className="cta-pill" variants={fadeUp} {...cardHover}>
                   {pill}
-                </span>
+                </motion.span>
               ))}
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
-          <div className="cta-contacts">
+          <motion.div className="cta-contacts" variants={sectionStagger}>
             {ctaData.contacts.map((contact) => (
-              <div key={contact.label} className="contact-row">
+              <motion.div key={contact.label} className="contact-row" variants={fadeUp}>
                 <div className="icon-box" style={contact.iconStyle ?? {}}>
                   {contact.icon}
                 </div>
@@ -450,21 +655,23 @@ export default function App() {
                   <div className="label">{contact.label}</div>
                   <div className="val">{contact.value}</div>
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
-        </section>
+          </motion.div>
+        </motion.section>
 
-        <div className="footer-note">
+        <motion.div className="footer-note" variants={sectionStagger} {...revealProps}>
           {footerData.paragraphs.map((paragraph, index) => (
-            <p key={index}>{paragraph}</p>
+            <motion.p key={index} variants={fadeUp}>
+              {paragraph}
+            </motion.p>
           ))}
-          <p>
+          <motion.p variants={fadeUp}>
             <strong>{footerData.companyOne}</strong> · {footerData.location} &nbsp;|&nbsp; <strong>{footerData.companyTwo}</strong> · {footerData.companyTwoSub}
             <br />
             <span style={footerData.highlightStyle}>{footerData.highlightText}</span>
-          </p>
-        </div>
+          </motion.p>
+        </motion.div>
       </div>
     </>
   );
